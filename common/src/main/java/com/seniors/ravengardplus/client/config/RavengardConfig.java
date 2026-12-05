@@ -66,7 +66,6 @@ public class RavengardConfig {
 	@SerialEntry
 	public boolean crownReplacementIncludeHealthItems = false;
 
-	// Item type plus custom name, see IgnoredItems
 	@SerialEntry
 	public List<String> crownReplacementIgnoredItems = new ArrayList<>();
 

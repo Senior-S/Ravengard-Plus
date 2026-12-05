@@ -16,7 +16,6 @@ public class MouseHandlerMixin {
 	@Shadow
 	private double accumulatedDY;
 
-	// While the ping wheel is open, mouse movement picks an option instead of turning the camera
 	@Inject(method = "turnPlayer", at = @At("HEAD"), cancellable = true)
 	private void ravengardPlus$steerPingWheel(double movementTime, CallbackInfo callbackInfo) {
 		if (PingWheel.isOpen()) {

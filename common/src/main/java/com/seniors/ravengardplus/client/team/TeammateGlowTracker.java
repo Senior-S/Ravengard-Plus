@@ -12,9 +12,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-// Gives each glowing teammate the color of their minimap marker. The minimap is drawn from scoreboard
-// glyphs whose text color encodes the marker's offset from the player, so markers are matched to the
-// glowing players whose positions fit those offsets best.
+// The server draws the minimap from scoreboard glyphs, and each glyph's text color encodes the marker's
+// offset from the player. Teammates get matched to the glowing players whose positions fit those offsets best.
 public final class TeammateGlowTracker {
 	private static final int[] TEAMMATE_COLORS = {0x358BFC, 0x5FCE51};
 	private static final int UPDATE_INTERVAL = 5;
@@ -132,7 +131,6 @@ public final class TeammateGlowTracker {
 		return matched == Math.min(markerCount, candidates.size()) ? assignment : null;
 	}
 
-	// Candidate index per marker, -1 for a marker left unmatched; pairs up as many markers as possible
 	private static List<int[]> assignments(int candidateCount, int markerCount) {
 		List<int[]> result = new ArrayList<>();
 		collect(new int[markerCount], 0, 0, Math.min(markerCount, candidateCount), new boolean[candidateCount], result);

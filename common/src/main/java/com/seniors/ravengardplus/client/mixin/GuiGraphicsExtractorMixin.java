@@ -38,7 +38,6 @@ public class GuiGraphicsExtractorMixin {
 	) {
 		RavengardConfig config = RavengardConfig.HANDLER.instance();
 		GuiGraphicsExtractor graphics = (GuiGraphicsExtractor) (Object) this;
-		// A container item not worth replacing with keeps the gray tint, even if it's the most valuable
 		if (config.mostValuableHighlightEnabled && CrownReplacementDetector.isMostValuableContainerItem(stack)
 				&& !(config.crownReplacementEnabled && CrownReplacementDetector.isRejectedContainerItem(stack))) {
 			// A light tint keeps the item readable, and the solid outline keeps it easy to spot
@@ -53,7 +52,6 @@ public class GuiGraphicsExtractorMixin {
 				GuiQuads.fill(graphics, x, y, x + 16, y + 16, 0x70C0C0C0);
 			}
 		}
-		// Prices only show while an inventory or container is open, not on the hotbar
 		if (!config.crownValueOverlayEnabled
 				|| !(ScreenCompat.get(Minecraft.getInstance()) instanceof AbstractContainerScreen<?>)) {
 			return;

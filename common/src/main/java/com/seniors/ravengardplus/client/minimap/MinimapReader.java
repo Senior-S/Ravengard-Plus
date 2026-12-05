@@ -15,8 +15,8 @@ import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
 
-// Reads Ravengard's minimap, which the server draws from scoreboard glyphs. Marker glyphs carry their
-// offset from the player in their text color; map segment glyphs tell which map is loaded.
+// The server draws Ravengard's minimap from scoreboard glyphs. Marker glyphs encode their offset from the
+// player in their text color, and map segment glyphs tell which map is loaded.
 public final class MinimapReader {
 	public static final int TEAMMATE_COUNT = 2;
 	private static final char PLAYER_MARKER = '';
@@ -30,7 +30,7 @@ public final class MinimapReader {
 	private MinimapReader() {
 	}
 
-	// Marker offsets in minimap pixels, teammates relative to the player marker and null where missing
+	// Offsets are in minimap pixels. Teammate offsets are relative to the player marker, and null when the marker is missing.
 	public record Minimap(double[] player, double[][] teammates, boolean hubOrTutorial) {
 		static final Minimap EMPTY = new Minimap(null, new double[TEAMMATE_COUNT][], false);
 

@@ -8,11 +8,10 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.phys.Vec3;
 
-// Waypoint for the map center, styled like the server's own objective markers
 public final class MapCenterMarker {
 	private static final double HEIGHT_ABOVE_PLAYER = 3;
 	private static final String ICON = "\u2726";
-	// Light purple, apart from the gold doors and light blue exit portals
+	// Light purple to stand apart from the gold doors and light blue exit portals
 	private static final int ICON_COLOR = 0xFFFF55FF;
 	private static final int LABEL_COLOR = 0xFFFFFFFF;
 	private static final int DISTANCE_COLOR = 0xFFAAAAAA;

@@ -22,9 +22,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-// Finds Ravengard's dungeon doors. A door is drawn by several item displays using a gameplay/doors
-// model (top and bottom of each leaf), grouped here by distance. Whether a door is open is left out on
-// purpose, so the mod doesn't show anything the game itself hides.
 public final class DoorTracker {
 	private static final String MODEL_NAMESPACE = "hypixel_ravengard";
 	private static final String MODEL_PREFIX = "item/gameplay/doors/";
@@ -95,7 +92,7 @@ public final class DoorTracker {
 		int color = config.doorColor.getRGB() | 0xFF000000;
 		float opacity = PingMarkers.opacity(config.doorMarkerOpacity);
 		PUFF.beginFrame();
-		// Farthest first, so nearer markers are drawn on top
+		// Farthest first, so nearer markers draw on top
 		Vec3 eye = client.player.getEyePosition();
 		List<Door> sorted = new ArrayList<>(doors);
 		sorted.sort(Comparator.comparingDouble((Door door) -> door.position().distanceToSqr(eye)).reversed());
@@ -112,7 +109,6 @@ public final class DoorTracker {
 		return WorldMarker.distanceScale(distance, FULL_SCALE_DISTANCE, MIN_SCALE_DISTANCE, MIN_SCALE);
 	}
 
-	// Groups parts that are within PART_SPACING of each other, directly or through other parts
 	private static List<List<Display.ItemDisplay>> group(List<Display.ItemDisplay> parts) {
 		List<List<Display.ItemDisplay>> groups = new ArrayList<>();
 		boolean[] grouped = new boolean[parts.size()];

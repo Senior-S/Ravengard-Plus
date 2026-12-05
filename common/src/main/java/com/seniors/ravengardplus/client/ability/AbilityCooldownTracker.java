@@ -23,7 +23,7 @@ public final class AbilityCooldownTracker {
 	private static final long[] USED_TIMES = new long[2];
 	private static final long[] START_TIMES = new long[2];
 	private static final long[] END_TIMES = new long[2];
-	// Cooldowns measured between the used and ready messages, for abilities whose lore has no cooldown
+	// Some abilities have no cooldown in their lore, so we time the gap between their used and ready messages
 	private static final Map<String, Double> LEARNED_COOLDOWNS = new HashMap<>();
 
 	private AbilityCooldownTracker() {
@@ -94,7 +94,6 @@ public final class AbilityCooldownTracker {
 		END_TIMES[ability] = START_TIMES[ability] + (long) (cooldown * 1_000_000_000L);
 	}
 
-	// Returns whether a running timer was cut short, so the caller can play the ready sound
 	static boolean onAbilityReady(String name, long now) {
 		int ability = find(name);
 		if (ability < 0) {

@@ -20,8 +20,8 @@ import java.util.Optional;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-// Pings travel as normal team chat with the spot appended as "[x, y, z]". Players without the mod read
-// the coordinates; with the mod the coordinates are cut from the chat line and shown as a marker.
+// Pings travel as normal team chat with the spot appended as "[x, y, z]". Players without the mod just
+// read the coordinates. With the mod, they're cut from the chat line and shown as a marker.
 public final class PingMarkers {
 	private static final Pattern METADATA = Pattern.compile(" ?\\[(-?\\d{1,6}), (-?\\d{1,6}), (-?\\d{1,6})]$");
 	private static final Pattern SEPARATORS = Pattern.compile("^[\\s:>»\\-|]+");
@@ -43,7 +43,6 @@ public final class PingMarkers {
 	private record Marker(Vec3 position, String label, String sender, boolean own, long created) {
 	}
 
-	// Sends the ping to team chat and places the marker right away, without waiting for the echo
 	public static void send(Minecraft client, Component message, Vec3 position) {
 		long now = System.nanoTime();
 		if (client.player == null || now - lastSent < SEND_COOLDOWN_NANOS) {
@@ -60,7 +59,6 @@ public final class PingMarkers {
 		playSound();
 	}
 
-	// Reads a teammate's ping out of a chat line and returns the line without the coordinates
 	public static Component onChatMessage(Component message) {
 		Minecraft client = Minecraft.getInstance();
 		if (!RavengardConfig.HANDLER.instance().pingsEnabled || client.player == null || !MinimapReader.current().inGame()) {
@@ -82,7 +80,7 @@ public final class PingMarkers {
 		}
 		int nameEnd = wordIndex(text, sender, metadata.start()) + sender.length();
 		String label = SEPARATORS.matcher(text.substring(nameEnd, metadata.start())).replaceAll("").trim();
-		// Our own ping comes back as an echo; it only refreshes the marker placed when sending
+		// Our own ping comes back as an echo. It only refreshes the marker we placed when sending.
 		boolean own = sender.equals(client.player.getName().getString());
 		add(position, label, sender, own);
 		if (!own) {
@@ -91,8 +89,8 @@ public final class PingMarkers {
 		return truncate(message, metadata.start());
 	}
 
-	// The online player named earliest in the line, which is the sender in any "[rank] name: text" format.
-	// Lines that name nobody online (server announcements) aren't treated as pings.
+	// The online player named earliest in the line is the sender in any "[rank] name: text" format.
+	// Lines that name nobody online, like server announcements, aren't pings.
 	private static String findSender(ClientPacketListener connection, String text, int end) {
 		if (connection == null) {
 			return null;
@@ -127,7 +125,6 @@ public final class PingMarkers {
 		return Character.isLetterOrDigit(character) || character == '_';
 	}
 
-	// Keeps the first length characters of the line, with their original styles
 	static Component truncate(Component message, int length) {
 		MutableComponent result = Component.empty();
 		int[] remaining = {length};
@@ -154,7 +151,7 @@ public final class PingMarkers {
 		MARKERS.add(new Marker(position, label, sender, own, System.nanoTime()));
 	}
 
-	// Opacity settings are percentages, never below 25% so markers can't vanish entirely
+	// Never below 25% so markers can't vanish entirely
 	public static float opacity(int percent) {
 		return Math.clamp(percent, 25, 100) / 100.0F;
 	}

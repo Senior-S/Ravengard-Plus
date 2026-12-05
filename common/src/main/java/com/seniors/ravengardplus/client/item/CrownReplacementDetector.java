@@ -29,8 +29,6 @@ public final class CrownReplacementDetector {
 		update(inventory, menu, enabled, includeHealthItems, stack -> false);
 	}
 
-	// Health items are left out unless includeHealthItems is set, and items the player ignored are always
-	// left out, so neither is offered for replacement
 	public static void update(Inventory inventory, AbstractContainerMenu menu, boolean enabled, boolean includeHealthItems,
 			Predicate<ItemStack> ignored) {
 		cheapestItem = null;
@@ -85,8 +83,6 @@ public final class CrownReplacementDetector {
 		}
 	}
 
-	// Marks the highest-priced items of an open container (every one, on a tie), whether or not the
-	// inventory is full, so the player knows what to take. The player's own slots are never marked.
 	public static void updateMostValuable(Inventory inventory, AbstractContainerMenu menu, boolean enabled) {
 		MOST_VALUABLE_CONTAINER_ITEMS.clear();
 		if (!enabled || inventory == null || menu == null) {
@@ -115,7 +111,7 @@ public final class CrownReplacementDetector {
 		return MOST_VALUABLE_CONTAINER_ITEMS.contains(stack);
 	}
 
-	// Healing consumables describe themselves as "Heals +50 HP over 5 seconds."
+	// Healing consumables have lore like "Heals +50 HP over 5 seconds."
 	static boolean isHealthItem(ItemStack stack) {
 		ItemLore lore = stack.get(DataComponents.LORE);
 		if (lore == null) {

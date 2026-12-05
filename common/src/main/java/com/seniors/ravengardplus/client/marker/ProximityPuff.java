@@ -5,15 +5,12 @@ import net.minecraft.world.phys.Vec3;
 import java.util.HashMap;
 import java.util.Map;
 
-// Hides markers the player has walked up to: the marker grows while fading out, and plays the same
-// animation backwards once the player steps away. Between the two distances a marker keeps its state,
-// so it doesn't flicker at the edge.
+// Between the hide and show distances a marker keeps its state, so it doesn't flicker at the edge.
 public final class ProximityPuff {
 	private static final double HIDE_DISTANCE = 2.0;
 	private static final double SHOW_DISTANCE = 3.0;
 	private static final float PUFF_SECONDS = 0.2F;
 	private static final float PUFF_GROWTH = 0.6F;
-	// Per marker, how far it is faded in: 1 shown, 0 hidden after the puff
 	private Map<Long, Float> visibility = new HashMap<>();
 	private Map<Long, Float> nextVisibility = new HashMap<>();
 	private long lastFrame;
@@ -26,7 +23,6 @@ public final class ProximityPuff {
 		nextVisibility.clear();
 	}
 
-	// Markers not updated this frame are forgotten
 	public void endFrame() {
 		Map<Long, Float> previous = visibility;
 		visibility = nextVisibility;

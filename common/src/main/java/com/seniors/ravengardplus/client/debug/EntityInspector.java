@@ -24,9 +24,8 @@ import java.util.List;
 import java.util.Optional;
 import java.util.function.Consumer;
 
-// Debug helper behind the inspect command: dumps everything the client knows about the entity under the
-// crosshair, so server-side markers can be recognized later. Walls are ignored and entities without a
-// hitbox (displays, marker armor stands) are matched by how close the look ray passes to them.
+// Dumps what the client knows about an entity, to help recognize server-side markers later. Displays and
+// marker armor stands have no hitbox, so the inspector matches them by how close the look ray passes.
 public final class EntityInspector {
 	private static final Logger LOGGER = LogUtils.getLogger();
 	private static final double RANGE = 64;
@@ -166,7 +165,7 @@ public final class EntityInspector {
 		return "\"" + escape(component.getString()) + "\"";
 	}
 
-	// Writes non-ASCII characters as Java escapes, so custom font glyphs can be told apart
+	// Java escapes make custom font glyphs easy to tell apart
 	private static String escape(String text) {
 		StringBuilder builder = new StringBuilder(text.length());
 		for (int index = 0; index < text.length(); index++) {

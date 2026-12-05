@@ -9,8 +9,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3fc;
 
-// Screen-space waypoint drawn over a world position, styled like the server's objective markers:
-// an icon above the position, then a stack of centered, outlined text lines
 public final class WorldMarker {
 	private static final int LINE_HEIGHT = 9;
 	private static final int OUTLINE_COLOR = 0xFF000000;
@@ -30,9 +28,9 @@ public final class WorldMarker {
 		draw(graphics, position, scale, alpha, icon, 1, iconColor, lines);
 	}
 
-	// iconScale enlarges the icon on top of scale; the icon grows upward so it never covers the text
+	// The icon grows upward so it never covers the text
 	public static void draw(GuiGraphicsExtractor graphics, Vec3 position, float scale, float alpha, String icon, float iconScale, int iconColor, Line... lines) {
-		// Text this faint is drawn fully opaque by the font renderer, so skip it
+		// The font renderer draws text this faint fully opaque, so skip it
 		if (alpha < MIN_ALPHA) {
 			return;
 		}
@@ -67,13 +65,12 @@ public final class WorldMarker {
 		graphics.pose().popMatrix();
 	}
 
-	// Full size up to fullDistance, shrinking linearly to minScale at minDistance and beyond
 	public static float distanceScale(double distance, double fullDistance, double minDistance, float minScale) {
 		double progress = Math.clamp((distance - fullDistance) / (minDistance - fullDistance), 0, 1);
 		return (float) (1 - progress * (1 - minScale));
 	}
 
-	// Black outline keeps the text readable over bright backgrounds such as hitbox lines
+	// The black outline keeps the text readable over bright backgrounds
 	private static void outlinedText(GuiGraphicsExtractor graphics, Font font, Component text, int centerX, int y, int color, int outline) {
 		int x = centerX - font.width(text) / 2;
 		graphics.text(font, text, x - 1, y, outline, false);

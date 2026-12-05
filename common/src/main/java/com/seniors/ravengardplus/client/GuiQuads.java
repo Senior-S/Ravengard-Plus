@@ -4,10 +4,10 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 
-// Solid quads drawn from the GUI atlas instead of the untextured GUI pipeline. Since 26.3 every GUI
-// draw shares one vertex buffer, so smaller position-color vertices shift the base vertex of the
-// textured draws that follow. Server resource-pack shaders that derive quad corners from the vertex
-// index (Ravengard's health bar and hotbar) then render garbage. Textured quads keep the alignment.
+// Solid quads go through the GUI atlas, not the untextured GUI pipeline. Since 26.3 every GUI draw shares
+// one vertex buffer, and the smaller position-color vertices shift the base vertex of every textured draw
+// after them. Ravengard's health bar and hotbar shaders work out quad corners from the vertex index, so
+// they render garbage. Textured quads keep the alignment.
 public final class GuiQuads {
 	private static final Identifier WHITE = Identifier.fromNamespaceAndPath("ravengard-plus", "white");
 

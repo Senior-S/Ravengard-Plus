@@ -31,9 +31,8 @@ import java.util.Locale;
 import java.util.Optional;
 import java.util.regex.Pattern;
 
-// Works out what the player is looking at for the contextual ping. Ravengard draws its objects
-// (chests, the revival altar, portals, mob bodies) with item displays, so most of them are recognized
-// by the model of the displayed item, as listed in the server's resource pack.
+// Ravengard draws chests, the revival altar, portals and mob bodies with item displays. Most of them are
+// recognized by the displayed item's model name from the server's resource pack.
 public final class PingContext {
 	private static final double RANGE = 96;
 	private static final double BEHIND_WALL_SLACK = 1.0;
@@ -43,7 +42,6 @@ public final class PingContext {
 	private static final String NAMESPACE = "hypixel_ravengard";
 	private static final Pattern HEALTH = Pattern.compile("\\d+(\\.\\d+)?\\s*/\\s*\\d+.*$");
 	private static final Pattern NOT_NAME = Pattern.compile("[^\\p{L}\\p{N} '\\-]");
-	// Exit portals are usable through a 1.2 x 2.5 interaction
 	private static final float EXIT_PORTAL_WIDTH = 1.2F;
 	private static final float EXIT_PORTAL_HEIGHT = 2.5F;
 	private static final float SIZE_TOLERANCE = 0.01F;
@@ -101,14 +99,12 @@ public final class PingContext {
 		return new Target(Component.translatable("ravengard-plus.ping.context.location"), block.getLocation());
 	}
 
-	// What the contextual ping would say about this entity, for the inspect command
 	public static String describe(Minecraft client, Entity entity) {
 		Match match = classify(client, entity);
 		return match == null ? null : message(client, match).getString();
 	}
 
-	// How far along the look ray the entity is hit, or -1 when the ray misses it. Displays have no
-	// hitbox, so they count when the ray passes close to them.
+	// Displays have no hitbox, so they count when the ray passes close to them.
 	private static double distanceAlongRay(Entity entity, Vec3 eye, Vec3 look, Vec3 end) {
 		AABB box = entity.getBoundingBox();
 		if (box.getXsize() >= 0.05 && box.getYsize() >= 0.05) {
@@ -129,7 +125,7 @@ public final class PingContext {
 			return null;
 		}
 		if (entity instanceof Player player) {
-			// Teammates glow, everyone else in a game is on another team
+			// Teammates glow. Anyone else in a game is on another team.
 			if (player.isSpectator() || player.isInvisible() || player.isCurrentlyGlowing()) {
 				return null;
 			}
@@ -191,7 +187,6 @@ public final class PingContext {
 			return new Match(Kind.EXIT_PORTAL, null, position);
 		}
 		if (path.startsWith("entity/")) {
-			// A piece of a mob's body; its name comes from the model folder
 			Entity body = display.getVehicle();
 			if (body instanceof LivingEntity living) {
 				return mob(client, living, mobName(client, living), path);
@@ -200,15 +195,15 @@ public final class PingContext {
 		}
 		boolean loot = path.startsWith("item/weapons/") || path.startsWith("item/armor/") || path.startsWith("item/accessories/")
 				|| path.startsWith("item/gameplay/consumables/") || path.startsWith("item/gameplay/trinkets/");
-		// Items held by mobs and players ride them; items lying around don't
+		// Items held by mobs and players ride them. Items lying around don't.
 		if (loot && display.getVehicle() == null) {
 			return new Match(Kind.ITEM, stack.getHoverName(), display.position().add(0, 0.6, 0));
 		}
 		return null;
 	}
 
-	// The chest, altar or portal model closest to an interaction hitbox, which is what the server
-	// actually puts under the crosshair for clickable objects
+	// For clickable objects the server puts an interaction hitbox under the crosshair, so look for the chest,
+	// altar or portal model closest to it
 	private static Match nearbyObject(Minecraft client, Vec3 center) {
 		Match best = null;
 		double bestDistance = OBJECT_SEARCH_RADIUS * OBJECT_SEARCH_RADIUS;
@@ -242,8 +237,8 @@ public final class PingContext {
 		return new Match(Kind.MOB, Component.literal(plain), position);
 	}
 
-	// Ravengard mobs are often a plain base entity wearing display models, so the name is looked for in
-	// the custom name, then a text display riding the mob, then the model of a display near its body
+	// Ravengard mobs are often a plain base entity wearing display models. Look for the name in the custom
+	// name first, then in a text display riding the mob, then in the model of a display near its body.
 	private static Component mobName(Minecraft client, LivingEntity living) {
 		if (living.getCustomName() != null && !clean(living.getCustomName().getString()).isEmpty()) {
 			return living.getCustomName();
@@ -263,8 +258,6 @@ public final class PingContext {
 		return living.getType().getDescription();
 	}
 
-	// The model of a mob's body: displays riding the same carrier entity first, then any display
-	// overlapping the hitbox
 	private static String bodyModel(Minecraft client, Entity body) {
 		List<Entity> nearby = new ArrayList<>(body.getPassengers());
 		if (body.getVehicle() != null) {
@@ -287,7 +280,7 @@ public final class PingContext {
 		return model != null && model.split("/")[1].contains("boss");
 	}
 
-	// The name of a boss bar that shares the mob's name, since the server also uses bars for other text
+	// The server also uses boss bars for other text, so only a bar that shares the mob's name counts
 	private static String matchingBossBar(Minecraft client, String mobName) {
 		if (mobName.isEmpty()) {
 			return null;
@@ -343,7 +336,6 @@ public final class PingContext {
 		return model != null && model.getNamespace().equals(NAMESPACE) ? model.getPath() : null;
 	}
 
-	// Drops the server's private-use glyphs, color codes and health counters from a display name
 	static String clean(String text) {
 		String line = text.split("\n")[0].replaceAll("§.", "");
 		StringBuilder kept = new StringBuilder(line.length());

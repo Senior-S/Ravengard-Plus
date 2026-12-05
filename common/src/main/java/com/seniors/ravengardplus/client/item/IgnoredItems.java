@@ -15,8 +15,6 @@ import net.minecraft.world.item.ItemStack;
 
 import java.util.List;
 
-// Items the player chose to keep out of the replacement highlight. Ravengard items are mostly the same
-// vanilla item with a custom name, so an item is remembered by its type plus that name.
 public final class IgnoredItems {
 	private static KeyMapping key;
 
@@ -27,8 +25,7 @@ public final class IgnoredItems {
 		key = mapping;
 	}
 
-	// Toggles the hovered item when the ignore key is pressed in a container screen. The item's tooltip
-	// shows the new state right away, so there's no separate message.
+	// The item's tooltip shows the new state right away, so there's no separate message.
 	public static boolean handleKey(KeyEvent event, Slot hovered) {
 		if (!available() || !key.matches(event) || hovered == null || !hovered.hasItem()) {
 			return false;
@@ -47,7 +44,6 @@ public final class IgnoredItems {
 		return true;
 	}
 
-	// Tells the player about the ignore key, and whether the item is ignored, on priced items in containers
 	public static void appendTooltip(ItemStack stack, List<Component> lines) {
 		if (!available() || !hasPrice(stack)
 				|| !(ScreenCompat.get(Minecraft.getInstance()) instanceof AbstractContainerScreen<?>)) {

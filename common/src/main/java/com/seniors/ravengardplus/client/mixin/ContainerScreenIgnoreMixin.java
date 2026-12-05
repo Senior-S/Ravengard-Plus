@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-// Keybinds don't fire while a screen is open, so the ignore key is read from the container screen itself
+// Keybinds don't fire while a screen is open, so the container screen reads the ignore key itself
 @Mixin(AbstractContainerScreen.class)
 public abstract class ContainerScreenIgnoreMixin {
 	@Shadow

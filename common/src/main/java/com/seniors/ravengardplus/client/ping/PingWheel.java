@@ -12,8 +12,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.phys.Vec3;
 
-// Tap the ping key for a contextual ping on whatever is under the crosshair. Hold it to open the
-// wheel, move the mouse toward an option and let go to send it; letting go in the middle cancels.
 // The wheel is part of the HUD rather than a screen, so the player keeps moving while choosing.
 public final class PingWheel {
 	private static final int HOLD_TICKS = 4;
@@ -45,8 +43,8 @@ public final class PingWheel {
 	private PingWheel() {
 	}
 
-	// Clockwise from the top. Options about the player themself mark where they stand, the others
-	// mark the spot under the crosshair.
+	// Clockwise from the top. Options about the player mark where they stand. The rest mark the spot under
+	// the crosshair.
 	public enum Option {
 		CONTEXT("context", 11, 11, false),
 		GO("go", 11, 11, false),
@@ -209,7 +207,6 @@ public final class PingWheel {
 		graphics.pose().popMatrix();
 	}
 
-	// Shows the message the option sends, so the player knows what teammates will read
 	private static Component label(Option selected) {
 		if (selected == null) {
 			return Component.translatable("ravengard-plus.ping.cancel");
