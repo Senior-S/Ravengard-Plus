@@ -12,7 +12,10 @@ import com.seniors.ravengardplus.client.item.CrownReplacementDetector;
 import com.seniors.ravengardplus.client.item.IgnoredItems;
 import com.seniors.ravengardplus.client.minimap.MinimapReader;
 import com.seniors.ravengardplus.client.ping.PingWheel;
+import com.seniors.ravengardplus.client.bestiary.Bestiary;
 import com.seniors.ravengardplus.client.team.TeammateGlowTracker;
+import com.seniors.ravengardplus.client.telemetry.Telemetry;
+import com.seniors.ravengardplus.client.update.UpdateChecker;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.commands.Commands;
@@ -30,6 +33,7 @@ import net.neoforged.neoforge.client.event.ClientChatReceivedEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.client.event.lifecycle.ClientStartedEvent;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
@@ -40,6 +44,8 @@ public class RavengardPlusClient {
 
 	public RavengardPlusClient(IEventBus modEventBus, ModContainer container) {
 		RavengardConfig.HANDLER.load();
+		Telemetry.init(container.getModInfo().getVersion().toString(), "neoforge");
+		NeoForge.EVENT_BUS.addListener((ClientStartedEvent event) -> Telemetry.onClientStarted(event.getClient()));
 
 		KeyMapping.Category category = new KeyMapping.Category(id("general"));
 		KeyMapping openConfig = new KeyMapping(
@@ -60,12 +66,22 @@ public class RavengardPlusClient {
 				category
 		);
 		PingWheel.setKey(ping);
+		if (Bestiary.ENABLED) {
+			Bestiary.setKey(new KeyMapping(
+					"key.ravengard-plus.bestiary",
+					InputConstants.KEY_B,
+					category
+			));
+		}
 
 		modEventBus.addListener((RegisterKeyMappingsEvent event) -> {
 			event.registerCategory(category);
 			event.register(openConfig);
 			event.register(ignoreItem);
 			event.register(ping);
+			if (Bestiary.ENABLED) {
+				event.register(Bestiary.key());
+			}
 		});
 		container.registerExtensionPoint(
 				IConfigScreenFactory.class,
@@ -75,6 +91,9 @@ public class RavengardPlusClient {
 		NeoForge.EVENT_BUS.addListener((RegisterClientCommandsEvent event) -> event.getDispatcher().register(
 				Commands.literal("rgp").then(Commands.literal("entity").executes(command -> {
 					EntityInspector.inspect(Minecraft.getInstance(), command.getSource()::sendSystemMessage);
+					return 1;
+				})).then(Commands.literal("bestiary").requires(source -> Bestiary.ENABLED).executes(command -> {
+					Bestiary.requestOpen();
 					return 1;
 				}))
 		));
@@ -88,6 +107,10 @@ public class RavengardPlusClient {
 			TeammateGlowTracker.tick(Minecraft.getInstance());
 			DoorTracker.tick(Minecraft.getInstance());
 			PingWheel.tick(Minecraft.getInstance());
+			if (Bestiary.ENABLED) {
+				Bestiary.tick(Minecraft.getInstance());
+			}
+			UpdateChecker.tick(Minecraft.getInstance());
 		});
 		NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post event) -> {
 			Minecraft client = Minecraft.getInstance();

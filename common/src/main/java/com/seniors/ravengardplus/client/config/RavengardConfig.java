@@ -2,6 +2,8 @@ package com.seniors.ravengardplus.client.config;
 
 import com.seniors.ravengardplus.client.RavengardPlusClient;
 import com.seniors.ravengardplus.client.ability.AbilityCooldownTracker;
+import com.seniors.ravengardplus.client.bestiary.Bestiary;
+import com.seniors.ravengardplus.client.telemetry.Telemetry;
 import dev.isxander.yacl3.api.ButtonOption;
 import dev.isxander.yacl3.api.ConfigCategory;
 import dev.isxander.yacl3.api.NameableEnum;
@@ -71,6 +73,12 @@ public class RavengardConfig {
 
 	@SerialEntry
 	public boolean mostValuableHighlightEnabled = true;
+
+	@SerialEntry
+	public List<String> bestiaryFound = new ArrayList<>();
+
+	@SerialEntry
+	public boolean bestiaryMessages = true;
 
 	@SerialEntry
 	public Color mostValuableHighlightColor = DEFAULT_MOST_VALUABLE_COLOR;
@@ -143,6 +151,9 @@ public class RavengardConfig {
 
 	@SerialEntry
 	public Color doorColor = DEFAULT_DOOR_COLOR;
+
+	@SerialEntry
+	public boolean anonymousTelemetry = false;
 
 	public static Screen createScreen(Screen parent) {
 		RavengardConfig config = HANDLER.instance();
@@ -225,7 +236,7 @@ public class RavengardConfig {
 								.controller(ColorControllerBuilder::create)
 								.build());
 
-		return YetAnotherConfigLib.createBuilder()
+		YetAnotherConfigLib.Builder builder = YetAnotherConfigLib.createBuilder()
 				.title(Component.translatable("ravengard-plus.config.title"))
 				.category(category.build())
 				.category(ConfigCategory.createBuilder()
@@ -392,8 +403,42 @@ public class RavengardConfig {
 								.text(Component.translatable("ravengard-plus.config.preview"))
 								.action((screen, button) -> AbilityCooldownTracker.playSound(pingSoundOption.pendingValue()))
 								.build())
+						.build());
+		if (Bestiary.ENABLED) {
+			builder.category(ConfigCategory.createBuilder()
+					.name(Component.translatable("ravengard-plus.config.bestiary"))
+					.tooltip(Component.translatable("ravengard-plus.config.bestiary.description"))
+					.option(Option.<Boolean>createBuilder()
+							.name(Component.translatable("ravengard-plus.config.bestiary_messages"))
+							.description(OptionDescription.of(Component.translatable("ravengard-plus.config.bestiary_messages.description")))
+							.binding(true, () -> config.bestiaryMessages, value -> config.bestiaryMessages = value)
+							.controller(BooleanControllerBuilder::create)
+							.build())
+					.option(ButtonOption.createBuilder()
+							.name(Component.translatable("ravengard-plus.config.bestiary_reset"))
+							.text(Component.translatable("ravengard-plus.config.clear"))
+							.description(OptionDescription.of(Component.translatable("ravengard-plus.config.bestiary_reset.description")))
+							.action((screen, button) -> {
+								config.bestiaryFound.clear();
+								HANDLER.save();
+							})
+							.build())
+					.build());
+		}
+		return builder
+				.category(ConfigCategory.createBuilder()
+						.name(Component.translatable("ravengard-plus.config.privacy"))
+						.option(Option.<Boolean>createBuilder()
+								.name(Component.translatable("ravengard-plus.config.anonymous_telemetry"))
+								.description(OptionDescription.of(Component.translatable("ravengard-plus.config.anonymous_telemetry.description")))
+								.binding(false, () -> config.anonymousTelemetry, value -> config.anonymousTelemetry = value)
+								.controller(BooleanControllerBuilder::create)
+								.build())
 						.build())
-				.save(HANDLER::save)
+				.save(() -> {
+					HANDLER.save();
+					Telemetry.onConfigSaved(config.anonymousTelemetry);
+				})
 				.build()
 				.generateScreen(parent);
 	}

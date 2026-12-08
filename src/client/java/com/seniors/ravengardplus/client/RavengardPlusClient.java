@@ -12,10 +12,15 @@ import com.seniors.ravengardplus.client.item.CrownReplacementDetector;
 import com.seniors.ravengardplus.client.item.IgnoredItems;
 import com.seniors.ravengardplus.client.minimap.MinimapReader;
 import com.seniors.ravengardplus.client.ping.PingWheel;
+import com.seniors.ravengardplus.client.bestiary.Bestiary;
 import com.seniors.ravengardplus.client.team.TeammateGlowTracker;
+import com.seniors.ravengardplus.client.telemetry.Telemetry;
+import com.seniors.ravengardplus.client.update.UpdateChecker;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
@@ -34,6 +39,8 @@ public class RavengardPlusClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		RavengardConfig.HANDLER.load();
+		Telemetry.init(FabricLoader.getInstance().getModContainer(MOD_ID).orElseThrow().getMetadata().getVersion().getFriendlyString(), "fabric");
+		ClientLifecycleEvents.CLIENT_STARTED.register(Telemetry::onClientStarted);
 
 		KeyMapping.Category category = KeyMapping.Category.register(id("general"));
 		KeyMapping openConfig = KeyMappingHelper.registerKeyMapping(new KeyMapping(
@@ -52,10 +59,21 @@ public class RavengardPlusClient implements ClientModInitializer {
 				InputConstants.MOUSE_BUTTON_MIDDLE,
 				category
 		)));
+		if (Bestiary.ENABLED) {
+			Bestiary.setKey(KeyMappingHelper.registerKeyMapping(new KeyMapping(
+					"key.ravengard-plus.bestiary",
+					InputConstants.KEY_B,
+					category
+			)));
+			ClientTickEvents.END_CLIENT_TICK.register(Bestiary::tick);
+		}
 
 		ClientCommandRegistrationCallback.EVENT.register((dispatcher, context) -> dispatcher.register(
 				ClientCommands.literal("rgp").then(ClientCommands.literal("entity").executes(command -> {
 					EntityInspector.inspect(command.getSource().getClient(), command.getSource()::sendFeedback);
+					return 1;
+				})).then(ClientCommands.literal("bestiary").requires(source -> Bestiary.ENABLED).executes(command -> {
+					Bestiary.requestOpen();
 					return 1;
 				}))
 		));
@@ -66,6 +84,7 @@ public class RavengardPlusClient implements ClientModInitializer {
 		ClientTickEvents.END_CLIENT_TICK.register(TeammateGlowTracker::tick);
 		ClientTickEvents.END_CLIENT_TICK.register(DoorTracker::tick);
 		ClientTickEvents.END_CLIENT_TICK.register(PingWheel::tick);
+		ClientTickEvents.END_CLIENT_TICK.register(UpdateChecker::tick);
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			RavengardConfig config = RavengardConfig.HANDLER.instance();
 			Inventory inventory = client.player == null ? null : client.player.getInventory();

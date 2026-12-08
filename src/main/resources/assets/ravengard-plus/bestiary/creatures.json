@@ -1,0 +1,864 @@
+{
+	"sample": true,
+	"creatures": [
+		{
+			"id": "skeleton_warrior",
+			"name": "Skeleton Warrior",
+			"type": "mob",
+			"portrait": "head",
+			"location": "Crypts",
+			"description": "The rank and file of the dead. Slow, but they rarely come alone.",
+			"abilities": [
+				{
+					"name": "Rusted blade",
+					"text": "A wide swing that hits everyone in front of it."
+				}
+			],
+			"tips": [
+				"Back off after its swing, there's a short pause before the next one."
+			]
+		},
+		{
+			"id": "skeleton_knight",
+			"name": "Skeleton Knight",
+			"type": "mob",
+			"portrait": "head",
+			"location": "Crypts",
+			"description": "A warrior that kept its shield. Blocks hits from the front.",
+			"abilities": [
+				{
+					"name": "Shield wall",
+					"text": "Blocks attacks from the front while raised."
+				},
+				{
+					"name": "Purple slash",
+					"text": "A charged slash that leaves a lingering mark."
+				}
+			],
+			"tips": [
+				"Circle around it or wait for the shield to drop."
+			]
+		},
+		{
+			"id": "skeleton_archer",
+			"name": "Skeleton Archer",
+			"type": "mob",
+			"portrait": "head",
+			"location": "Crypts",
+			"description": "Keeps its distance and fires from behind other skeletons.",
+			"abilities": [
+				{
+					"name": "Volley",
+					"text": "Fires a spread of arrows after a short draw."
+				}
+			],
+			"tips": [
+				"Close the gap fast, it's weak up close."
+			]
+		},
+		{
+			"id": "moss_skeleton_warrior",
+			"name": "Moss Skeleton Warrior",
+			"type": "mob",
+			"portrait": "head",
+			"location": "Overgrown halls",
+			"description": "A skeleton overgrown with moss, tougher than the ones in the crypts.",
+			"abilities": [
+				{
+					"name": "Rooted swing",
+					"text": "A heavy swing that slows whoever it hits."
+				}
+			],
+			"tips": [
+				"Stay out of melee range when it winds up."
+			]
+		},
+		{
+			"id": "moss_skeleton_knight",
+			"name": "Moss Skeleton Knight",
+			"type": "mob",
+			"portrait": "head",
+			"location": "Overgrown halls",
+			"description": "The overgrown version of the knight, with a heavier shield.",
+			"abilities": [
+				{
+					"name": "Shield wall",
+					"text": "Blocks attacks from the front while raised."
+				}
+			],
+			"tips": [
+				"Hit it from the side or behind."
+			]
+		},
+		{
+			"id": "small_bones",
+			"name": "Small Bones",
+			"type": "mob",
+			"portrait": "head",
+			"location": "Crypts",
+			"description": "Small and fast skeletons that swarm in groups.",
+			"abilities": [
+				{
+					"name": "Swarm",
+					"text": "Comes in packs and surrounds its target."
+				}
+			],
+			"tips": [
+				"Area attacks clear them quickly."
+			]
+		},
+		{
+			"id": "zombie_knight",
+			"name": "Zombie Knight",
+			"type": "mob",
+			"portrait": "head",
+			"location": "Crypts",
+			"description": "A knight that refused to stay buried. Hits hard but turns slowly.",
+			"abilities": [
+				{
+					"name": "Overhead strike",
+					"text": "A slow strike that hits hard."
+				}
+			],
+			"tips": [
+				"Dodge sideways when it raises its weapon."
+			]
+		},
+		{
+			"id": "wraith",
+			"name": "Wraith",
+			"type": "mob",
+			"portrait": "head",
+			"location": "Crypts",
+			"description": "A restless spirit that drifts through the halls and wails at intruders.",
+			"abilities": [
+				{
+					"name": "Wail",
+					"text": "A scream that travels in a line."
+				},
+				{
+					"name": "Spirit bolt",
+					"text": "A slow projectile that follows you for a while."
+				}
+			],
+			"tips": [
+				"Break line of sight to lose its bolts."
+			]
+		},
+		{
+			"id": "goblin_stabby",
+			"name": "Goblin Stabber",
+			"type": "mob",
+			"portrait": "head",
+			"location": "Goblin warrens",
+			"description": "A small goblin with a knife and no patience.",
+			"abilities": [
+				{
+					"name": "Quick stabs",
+					"text": "A fast flurry of short hits."
+				}
+			],
+			"tips": [
+				"Weak to any hit, take it down first."
+			]
+		},
+		{
+			"id": "goblin_slinger",
+			"name": "Goblin Slinger",
+			"type": "mob",
+			"portrait": "head",
+			"location": "Goblin warrens",
+			"description": "Throws rocks from behind its friends.",
+			"abilities": [
+				{
+					"name": "Sling shot",
+					"text": "A rock thrown in an arc."
+				}
+			],
+			"tips": [
+				"Watch for the arc and step aside."
+			]
+		},
+		{
+			"id": "goblin_demon",
+			"name": "Goblin Demon",
+			"type": "mob",
+			"portrait": "head",
+			"location": "Goblin warrens",
+			"description": "A goblin touched by demon fire. Faster and angrier than the rest.",
+			"abilities": [
+				{
+					"name": "Fire claws",
+					"text": "Hits that set you on fire for a few seconds."
+				}
+			],
+			"tips": [
+				"Keep a healing item ready."
+			]
+		},
+		{
+			"id": "hobgoblin",
+			"name": "Hobgoblin",
+			"type": "mob",
+			"portrait": "head",
+			"location": "Goblin warrens",
+			"description": "A big goblin that leads small groups.",
+			"abilities": [
+				{
+					"name": "Club slam",
+					"text": "Slams the ground and knocks back anyone close."
+				}
+			],
+			"tips": [
+				"Stay at mid range when it lifts its club."
+			]
+		},
+		{
+			"id": "demon_grunt",
+			"name": "Demon Grunt",
+			"type": "mob",
+			"portrait": "head",
+			"location": "Demon pits",
+			"description": "The basic demon soldier. Sturdy and straightforward.",
+			"abilities": [
+				{
+					"name": "Charge",
+					"text": "Rushes forward in a straight line."
+				}
+			],
+			"tips": [
+				"Sidestep the charge and hit it while it recovers."
+			]
+		},
+		{
+			"id": "demon_archer",
+			"name": "Demon Archer",
+			"type": "mob",
+			"portrait": "head",
+			"location": "Demon pits",
+			"description": "Fires burning arrows from range.",
+			"abilities": [
+				{
+					"name": "Fire arrow",
+					"text": "An arrow that leaves fire where it lands."
+				}
+			],
+			"tips": [
+				"Don't stand in the fire it leaves behind."
+			]
+		},
+		{
+			"id": "demon_imp",
+			"name": "Demon Imp",
+			"type": "mob",
+			"portrait": "head",
+			"location": "Demon pits",
+			"description": "A small flying demon that harasses from above.",
+			"abilities": [
+				{
+					"name": "Fireball",
+					"text": "A small fireball thrown from the air."
+				}
+			],
+			"tips": [
+				"Ranged attacks deal with it best."
+			]
+		},
+		{
+			"id": "demon_bat",
+			"name": "Demon Bat",
+			"type": "mob",
+			"portrait": "head",
+			"location": "Demon pits",
+			"description": "Fast and erratic. Hard to hit, easy to kill.",
+			"abilities": [
+				{
+					"name": "Dive",
+					"text": "Swoops down at its target."
+				}
+			],
+			"tips": [
+				"Wait for the dive, then strike."
+			]
+		},
+		{
+			"id": "demon_skull",
+			"name": "Demon Skull",
+			"type": "mob",
+			"portrait": "head",
+			"location": "Demon pits",
+			"description": "A floating burning skull.",
+			"abilities": [
+				{
+					"name": "Explode",
+					"text": "Bursts when it reaches you."
+				}
+			],
+			"tips": [
+				"Kill it before it gets close."
+			]
+		},
+		{
+			"id": "demon_outcast",
+			"name": "Demon Outcast",
+			"type": "mob",
+			"portrait": "head",
+			"location": "Demon pits",
+			"description": "A demon cast out by its own kind, fighting alone.",
+			"abilities": [
+				{
+					"name": "Frenzy",
+					"text": "Attacks faster as its health drops."
+				}
+			],
+			"tips": [
+				"Finish it quickly once it's hurt."
+			]
+		},
+		{
+			"id": "bandit_axe",
+			"name": "Bandit Axeman",
+			"type": "mob",
+			"portrait": "head",
+			"location": "Bandit hideout",
+			"description": "A bandit with an axe and a grudge.",
+			"abilities": [
+				{
+					"name": "Axe swing",
+					"text": "A heavy swing with a long wind-up."
+				}
+			],
+			"tips": [
+				"Punish the wind-up."
+			]
+		},
+		{
+			"id": "bandit_shield",
+			"name": "Bandit Shieldbearer",
+			"type": "mob",
+			"portrait": "head",
+			"location": "Bandit hideout",
+			"description": "Holds the front line for the other bandits.",
+			"abilities": [
+				{
+					"name": "Shield bash",
+					"text": "Pushes you back and interrupts attacks."
+				}
+			],
+			"tips": [
+				"Go around it to reach the mage."
+			]
+		},
+		{
+			"id": "bandit_mage",
+			"name": "Bandit Mage",
+			"type": "mob",
+			"portrait": "head",
+			"location": "Bandit hideout",
+			"description": "Supports the other bandits with spells.",
+			"abilities": [
+				{
+					"name": "Arcane bolt",
+					"text": "A fast magic projectile."
+				},
+				{
+					"name": "Blink",
+					"text": "Teleports away when you get close."
+				}
+			],
+			"tips": [
+				"Take it out first, the rest fall apart without it."
+			]
+		},
+		{
+			"id": "dire_wolf",
+			"name": "Dire Wolf",
+			"type": "mob",
+			"portrait": "head",
+			"location": "Overgrown halls",
+			"description": "Hunts in packs and goes for whoever is alone.",
+			"abilities": [
+				{
+					"name": "Pounce",
+					"text": "Leaps at a target from range."
+				},
+				{
+					"name": "Howl",
+					"text": "Calls the rest of the pack."
+				}
+			],
+			"tips": [
+				"Stick with your team."
+			]
+		},
+		{
+			"id": "killer_plant_sprout",
+			"name": "Killer Plant Sprout",
+			"type": "mob",
+			"portrait": "head",
+			"location": "Overgrown halls",
+			"description": "A young killer plant. It grows if left alone.",
+			"abilities": [
+				{
+					"name": "Bite",
+					"text": "Snaps at anyone who walks past."
+				}
+			],
+			"tips": [
+				"Clear sprouts before they grow."
+			]
+		},
+		{
+			"id": "fire_spirit",
+			"name": "Fire Spirit",
+			"type": "mob",
+			"portrait": "head",
+			"location": "Demon pits",
+			"description": "A living flame that throws fire from afar.",
+			"abilities": [
+				{
+					"name": "Flame orb",
+					"text": "Throws a burning orb."
+				}
+			],
+			"tips": [
+				"Get close, it can't hold you off for long."
+			]
+		},
+		{
+			"id": "normal_mimic",
+			"name": "Mimic",
+			"type": "mob",
+			"portrait": "top",
+			"location": "Treasure rooms",
+			"description": "Looks like a chest until you try to open it.",
+			"abilities": [
+				{
+					"name": "Ambush",
+					"text": "Bites whoever opens it."
+				}
+			],
+			"tips": [
+				"A chest in an odd spot deserves a second look."
+			]
+		},
+		{
+			"id": "silver_mimic",
+			"name": "Silver Mimic",
+			"type": "mob",
+			"portrait": "top",
+			"location": "Treasure rooms",
+			"description": "A mimic dressed as a silver chest.",
+			"abilities": [
+				{
+					"name": "Ambush",
+					"text": "Bites whoever opens it."
+				}
+			],
+			"tips": [
+				"Silver chests are worth checking twice."
+			]
+		},
+		{
+			"id": "mini_mimic",
+			"name": "Mini Mimic",
+			"type": "mob",
+			"portrait": "bottom",
+			"location": "Treasure rooms",
+			"description": "A small mimic that runs off with its legs out.",
+			"abilities": [
+				{
+					"name": "Run away",
+					"text": "Flees and hides when hurt."
+				}
+			],
+			"tips": [
+				"Corner it before it escapes."
+			]
+		},
+		{
+			"id": "bottle_mimic",
+			"name": "Bottle Mimic",
+			"type": "mob",
+			"portrait": "top",
+			"location": "Alchemy rooms",
+			"description": "A potion bottle with teeth.",
+			"abilities": [
+				{
+					"name": "Spill",
+					"text": "Leaves a puddle that hurts to stand in."
+				}
+			],
+			"tips": [
+				"Watch the shelves in alchemy rooms."
+			],
+			"aliases": [
+				"bottle_mimic_short_green",
+				"bottle_mimic_short_red",
+				"bottle_mimic_short_yellow",
+				"bottle_mimic_tall_aqua",
+				"bottle_mimic_tall_green",
+				"bottle_mimic_tall_pink"
+			]
+		},
+		{
+			"id": "skeleton_warrior_elite",
+			"name": "Elite Skeleton Warrior",
+			"type": "elite",
+			"portrait": "head",
+			"location": "Crypts",
+			"description": "A veteran of the crypts with better armor and more health.",
+			"abilities": [
+				{
+					"name": "Rusted blade",
+					"text": "A wide swing that hits everyone in front of it."
+				}
+			],
+			"tips": [
+				"Fight it alone, it's much harder with others around."
+			]
+		},
+		{
+			"id": "skeleton_knight_elite",
+			"name": "Elite Skeleton Knight",
+			"type": "elite",
+			"portrait": "head",
+			"location": "Crypts",
+			"description": "A knight with a stronger shield and a charged slash.",
+			"abilities": [
+				{
+					"name": "Shield wall",
+					"text": "Blocks attacks from the front while raised."
+				}
+			],
+			"tips": [
+				"Get behind it."
+			]
+		},
+		{
+			"id": "skeleton_archer_elite",
+			"name": "Elite Skeleton Archer",
+			"type": "elite",
+			"portrait": "head",
+			"location": "Crypts",
+			"description": "Fires faster and further than regular archers.",
+			"abilities": [
+				{
+					"name": "Volley",
+					"text": "Fires a wide spread of arrows."
+				}
+			],
+			"tips": [
+				"Use cover on the way in."
+			]
+		},
+		{
+			"id": "zombie_knight_elite",
+			"name": "Elite Zombie Knight",
+			"type": "elite",
+			"portrait": "head",
+			"location": "Crypts",
+			"description": "A bigger, angrier zombie knight.",
+			"abilities": [
+				{
+					"name": "Overhead strike",
+					"text": "A slow strike that hits very hard."
+				}
+			],
+			"tips": [
+				"Never trade hits with it."
+			]
+		},
+		{
+			"id": "demon_grunt_elite",
+			"name": "Elite Demon Grunt",
+			"type": "elite",
+			"portrait": "head",
+			"location": "Demon pits",
+			"description": "A demon grunt in heavier armor.",
+			"abilities": [
+				{
+					"name": "Charge",
+					"text": "Rushes forward and knocks you down."
+				}
+			],
+			"tips": [
+				"Sidestep the charge."
+			]
+		},
+		{
+			"id": "demon_archer_elite",
+			"name": "Elite Demon Archer",
+			"type": "elite",
+			"portrait": "head",
+			"location": "Demon pits",
+			"description": "Fires bursts of burning arrows.",
+			"abilities": [
+				{
+					"name": "Fire volley",
+					"text": "Several fire arrows in quick succession."
+				}
+			],
+			"tips": [
+				"Close in between bursts."
+			]
+		},
+		{
+			"id": "demon_imp_elite",
+			"name": "Elite Demon Imp",
+			"type": "elite",
+			"portrait": "head",
+			"location": "Demon pits",
+			"description": "A larger imp that throws bigger fireballs.",
+			"abilities": [
+				{
+					"name": "Fireball",
+					"text": "A fireball that explodes on impact."
+				}
+			],
+			"tips": [
+				"Spread out so one blast doesn't hit everyone."
+			]
+		},
+		{
+			"id": "oculus_elite",
+			"name": "Elite Oculus",
+			"type": "elite",
+			"portrait": "eye",
+			"location": "Demon pits",
+			"description": "A smaller cousin of the Oculus with the same beam.",
+			"abilities": [
+				{
+					"name": "Eye beam",
+					"text": "A beam that sweeps across the room."
+				}
+			],
+			"tips": [
+				"Move against the direction of the sweep."
+			]
+		},
+		{
+			"id": "oculus",
+			"name": "Oculus",
+			"type": "miniboss",
+			"portrait": "eye",
+			"location": "Demon pits",
+			"description": "A giant floating eye that watches the whole room.",
+			"abilities": [
+				{
+					"name": "Eye beam",
+					"text": "A beam that sweeps across the room."
+				},
+				{
+					"name": "Gaze",
+					"text": "Marks a player and follows them with its eye."
+				}
+			],
+			"tips": [
+				"Hide behind pillars when the beam starts."
+			]
+		},
+		{
+			"id": "guardian",
+			"name": "Guardian",
+			"type": "miniboss",
+			"portrait": "head",
+			"location": "Vaults",
+			"description": "An ancient protector that wakes when its vault is opened.",
+			"abilities": [
+				{
+					"name": "Ground pound",
+					"text": "Shakes the floor around it."
+				}
+			],
+			"tips": [
+				"Jump or back off when it raises both arms."
+			]
+		},
+		{
+			"id": "cursed_knight",
+			"name": "Cursed Knight",
+			"type": "miniboss",
+			"portrait": "head",
+			"location": "Crypts",
+			"description": "A knight bound to its armor by a curse.",
+			"abilities": [
+				{
+					"name": "Cursed blade",
+					"text": "Hits that lower your healing for a while."
+				},
+				{
+					"name": "Lunge",
+					"text": "Closes the distance in one step."
+				}
+			],
+			"tips": [
+				"Save healing until the curse wears off."
+			]
+		},
+		{
+			"id": "iron_core",
+			"name": "Iron Core",
+			"type": "miniboss",
+			"portrait": "head",
+			"location": "Forge",
+			"description": "A walking furnace that vents smoke from its chimney.",
+			"abilities": [
+				{
+					"name": "Smoke vent",
+					"text": "Fills the area around it with smoke."
+				},
+				{
+					"name": "Iron fist",
+					"text": "A heavy punch."
+				}
+			],
+			"tips": [
+				"Fight it at the edge of the smoke."
+			]
+		},
+		{
+			"id": "killer_plant",
+			"name": "Killer Plant",
+			"type": "miniboss",
+			"portrait": "flower",
+			"location": "Overgrown halls",
+			"description": "A huge plant that roots itself in the floor.",
+			"abilities": [
+				{
+					"name": "Roots",
+					"text": "Roots burst out of the ground under players."
+				},
+				{
+					"name": "Sprouts",
+					"text": "Spawns sprouts around it."
+				}
+			],
+			"tips": [
+				"Keep moving so the roots miss."
+			]
+		},
+		{
+			"id": "goblin_chief",
+			"name": "Goblin Chief",
+			"type": "miniboss",
+			"portrait": "head",
+			"location": "Goblin warrens",
+			"description": "Leads the goblins in the warrens.",
+			"abilities": [
+				{
+					"name": "Rally",
+					"text": "Calls goblins to its side."
+				},
+				{
+					"name": "Spin",
+					"text": "Spins with its weapon out."
+				}
+			],
+			"tips": [
+				"Clear the goblins it calls before focusing it."
+			]
+		},
+		{
+			"id": "goblin_larry",
+			"name": "Larry",
+			"type": "miniboss",
+			"portrait": "head",
+			"location": "Goblin warrens",
+			"description": "A goblin with a name, which already makes him dangerous.",
+			"abilities": [
+				{
+					"name": "Tantrum",
+					"text": "Lashes out at everyone close."
+				}
+			],
+			"tips": [
+				"Give him room."
+			]
+		},
+		{
+			"id": "goblin_boss",
+			"name": "Goblin Boss",
+			"type": "boss",
+			"portrait": "head",
+			"location": "Goblin warrens",
+			"description": "The ruler of the warrens, with trophies hanging from his back.",
+			"abilities": [
+				{
+					"name": "Belly slam",
+					"text": "Jumps and slams the ground."
+				},
+				{
+					"name": "Laugh",
+					"text": "Calls goblins and gets stronger."
+				}
+			],
+			"tips": [
+				"Stay spread out when he jumps."
+			]
+		},
+		{
+			"id": "wraith_boss",
+			"name": "Wraith Boss",
+			"type": "boss",
+			"portrait": "head",
+			"location": "Crypts",
+			"description": "The spirit that rules the crypts, carrying a lantern and a grave.",
+			"abilities": [
+				{
+					"name": "Wail",
+					"text": "A scream that fills the room."
+				},
+				{
+					"name": "Lantern",
+					"text": "Lights the lantern and summons spirits."
+				}
+			],
+			"tips": [
+				"Put out the spirits before they reach you."
+			]
+		},
+		{
+			"id": "skeletree",
+			"name": "Skeletree",
+			"type": "boss",
+			"portrait": "head",
+			"location": "Overgrown halls",
+			"description": "A towering tree of bones and horns.",
+			"abilities": [
+				{
+					"name": "Claw",
+					"text": "Sweeps the area in front of it."
+				},
+				{
+					"name": "Bone rain",
+					"text": "Drops bones across the room."
+				}
+			],
+			"tips": [
+				"Watch the ceiling for falling bones."
+			]
+		},
+		{
+			"id": "warden",
+			"name": "Warden",
+			"type": "boss",
+			"portrait": "head",
+			"location": "Prison",
+			"description": "The keeper of the deepest cells, wrapped in chains.",
+			"abilities": [
+				{
+					"name": "Chain pull",
+					"text": "Pulls a player toward it."
+				},
+				{
+					"name": "Horn charge",
+					"text": "Charges across the room."
+				}
+			],
+			"tips": [
+				"Don't fight it near walls."
+			]
+		}
+	]
+}

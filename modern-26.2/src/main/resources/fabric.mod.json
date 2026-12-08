@@ -10,6 +10,9 @@
 	"entrypoints": {
 		"client": [
 			"com.seniors.ravengardplus.client.RavengardPlusClient"
+		],
+		"modmenu": [
+			"com.seniors.ravengardplus.client.ModMenuIntegration"
 		]
 	},
 	"mixins": [

@@ -39,3 +39,4 @@ Desktop.ini
 
 # Tests stay local
 src/test/
+/telemetry/
