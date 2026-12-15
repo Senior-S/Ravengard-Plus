@@ -6,6 +6,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.component.ItemLore;
 
 import java.util.Collections;
@@ -14,6 +15,7 @@ import java.util.Set;
 import java.util.function.Predicate;
 
 public final class CrownReplacementDetector {
+	private static final Set<String> RARITIES = Set.of("COMMON", "UNCOMMON", "RARE", "EPIC", "LEGENDARY", "MYTHIC");
 	private static final Set<ItemStack> REJECTED_CONTAINER_ITEMS = Collections.newSetFromMap(new IdentityHashMap<>());
 	private static final Set<ItemStack> MOST_VALUABLE_CONTAINER_ITEMS = Collections.newSetFromMap(new IdentityHashMap<>());
 	private static ItemStack cheapestItem;
@@ -95,6 +97,9 @@ public final class CrownReplacementDetector {
 				continue;
 			}
 			ItemStack stack = slot.getItem();
+			if (!hasRarity(stack)) {
+				continue;
+			}
 			double value = LoreValueParser.find(stack, "Crown");
 			if (value < 0 || value < highest) {
 				continue;
@@ -109,6 +114,13 @@ public final class CrownReplacementDetector {
 
 	public static boolean isMostValuableContainerItem(ItemStack stack) {
 		return MOST_VALUABLE_CONTAINER_ITEMS.contains(stack);
+	}
+
+	private static boolean hasRarity(ItemStack stack) {
+		CustomData data = stack.get(DataComponents.CUSTOM_DATA);
+		return data != null && data.copyTag().getString("id")
+				.map(id -> RARITIES.contains(id.split("_", 2)[0]))
+				.orElse(false);
 	}
 
 	// Healing consumables have lore like "Heals +50 HP over 5 seconds."
