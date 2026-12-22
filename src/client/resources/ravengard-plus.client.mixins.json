@@ -18,6 +18,7 @@
 		"MouseHandlerMixin",
 		"ChatComponentMixin",
 		"ContainerScreenIgnoreMixin",
+		"ContainerScreenLabelsMixin",
 		"RarityBackgroundMixin",
 		"BlockedItemDropMixin"
 	],
