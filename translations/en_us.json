@@ -52,6 +52,8 @@
 	"ravengard-plus.config.armor_upgrade_indicator": "Upgrade indicator",
 	"ravengard-plus.config.armor_upgrade_indicator.description": "Mark the best equippable armor for each slot. Armor for other classes are ignored.",
 	"ravengard-plus.config.armor_upgrade_color": "Indicator color",
+	"ravengard-plus.config.armor_slot_hint": "Show armor slot",
+	"ravengard-plus.config.armor_slot_hint.description": "While you hold armor on the cursor in your inventory, outline the slot it goes in when that slot is empty or holds armor with less Defense, using the armor upgrade color. Armor for other classes is ignored.",
 	"ravengard-plus.config.accessory_upgrades": "Accessory upgrades",
 	"ravengard-plus.config.accessory_upgrades.description": "Highlight the strongest accessory for each matching slot.",
 	"ravengard-plus.config.accessory_upgrade_indicator": "Upgrade indicator",

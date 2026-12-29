@@ -111,6 +111,9 @@ public class RavengardConfig {
 	public Color armorUpgradeColor = DEFAULT_ARMOR_UPGRADE_COLOR;
 
 	@SerialEntry
+	public boolean armorSlotHintEnabled = true;
+
+	@SerialEntry
 	public boolean accessoryUpgradeIndicatorEnabled = true;
 
 	@SerialEntry
@@ -333,6 +336,12 @@ public class RavengardConfig {
 										.name(Component.translatable("ravengard-plus.config.armor_upgrade_color"))
 										.binding(DEFAULT_ARMOR_UPGRADE_COLOR, () -> config.armorUpgradeColor, value -> config.armorUpgradeColor = value)
 										.controller(ColorControllerBuilder::create)
+										.build())
+								.option(Option.<Boolean>createBuilder()
+										.name(Component.translatable("ravengard-plus.config.armor_slot_hint"))
+										.description(OptionDescription.of(Component.translatable("ravengard-plus.config.armor_slot_hint.description")))
+										.binding(true, () -> config.armorSlotHintEnabled, value -> config.armorSlotHintEnabled = value)
+										.controller(BooleanControllerBuilder::create)
 										.build())
 								.build())
 						.group(OptionGroup.createBuilder()
