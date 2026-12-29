@@ -63,7 +63,7 @@ public final class AccessoryUpgradeDetector {
 		}
 	}
 
-	static boolean beatsEquipped(Inventory inventory, ItemStack candidate, int slot) {
+	public static boolean beatsEquipped(Inventory inventory, ItemStack candidate, int slot) {
 		return inventory.getItem(slot).isEmpty() || improvement(buffs(candidate), equippedBuffs(inventory, slot)) > 0;
 	}
 
@@ -105,7 +105,7 @@ public final class AccessoryUpgradeDetector {
 		return accessorySlot(equipped) == slot ? buffs(equipped) : Map.of();
 	}
 
-	static int accessorySlot(ItemStack stack) {
+	public static int accessorySlot(ItemStack stack) {
 		Identifier itemModel = stack.get(DataComponents.ITEM_MODEL);
 		if (itemModel == null || !MODEL_NAMESPACE.equals(itemModel.getNamespace())) {
 			return -1;

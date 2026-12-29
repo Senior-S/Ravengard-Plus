@@ -52,6 +52,8 @@
 	"ravengard-plus.config.armor_upgrade_indicator": "Indicador de mejora",
 	"ravengard-plus.config.armor_upgrade_indicator.description": "Marca la mejor armadura equipable para cada ranura. Se ignoran armaduras de otras clases.",
 	"ravengard-plus.config.armor_upgrade_color": "Color del indicador",
+	"ravengard-plus.config.armor_slot_hint": "Mostrar ranura de la armadura",
+	"ravengard-plus.config.armor_slot_hint.description": "Mientras llevas una armadura en el cursor en tu inventario, resalta la ranura donde va si está vacía o tiene una armadura con menos Defensa, con el color de mejoras de armadura. Se ignoran armaduras de otras clases.",
 	"ravengard-plus.config.accessory_upgrades": "Mejoras de accesorios",
 	"ravengard-plus.config.accessory_upgrades.description": "Resalta el mejor accesorio para cada ranura correspondiente.",
 	"ravengard-plus.config.accessory_upgrade_indicator": "Indicador de mejora",

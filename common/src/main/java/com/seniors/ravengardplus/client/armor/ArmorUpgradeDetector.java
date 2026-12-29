@@ -7,6 +7,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.equipment.Equippable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.EnumMap;
 
@@ -25,17 +26,11 @@ public final class ArmorUpgradeDetector {
 		}
 
 		for (ItemStack candidate : candidates) {
-			Equippable equippable = candidate.get(DataComponents.EQUIPPABLE);
-			if (equippable == null || !equippable.slot().isArmor()) {
+			EquipmentSlot slot = armorSlot(candidate);
+			if (slot == null) {
 				continue;
 			}
 
-			Identifier itemModel = candidate.get(DataComponents.ITEM_MODEL);
-			if (itemModel != null && itemModel.getPath().endsWith("_greyed")) {
-				continue;
-			}
-
-			EquipmentSlot slot = equippable.slot();
 			double candidateDefense = LoreValueParser.find(candidate, "Defense");
 			double bestDefense = BEST_DEFENSE.computeIfAbsent(slot,
 					equipmentSlot -> LoreValueParser.find(player.getItemBySlot(equipmentSlot), "Defense"));
@@ -44,6 +39,21 @@ public final class ArmorUpgradeDetector {
 				BEST_DEFENSE.put(slot, candidateDefense);
 			}
 		}
+	}
+
+	// Null when the item isn't armor the player's class can wear
+	public static @Nullable EquipmentSlot armorSlot(ItemStack stack) {
+		Equippable equippable = stack.get(DataComponents.EQUIPPABLE);
+		if (equippable == null || equippable.slot().getType() != EquipmentSlot.Type.HUMANOID_ARMOR) {
+			return null;
+		}
+		Identifier itemModel = stack.get(DataComponents.ITEM_MODEL);
+		return itemModel != null && itemModel.getPath().endsWith("_greyed") ? null : equippable.slot();
+	}
+
+	public static boolean beatsEquipped(LocalPlayer player, ItemStack candidate, EquipmentSlot slot) {
+		ItemStack equipped = player.getItemBySlot(slot);
+		return equipped.isEmpty() || LoreValueParser.find(candidate, "Defense") > LoreValueParser.find(equipped, "Defense");
 	}
 
 	public static boolean isUpgrade(ItemStack candidate) {
